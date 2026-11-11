@@ -30,6 +30,11 @@ public class NgrokForwarderLifecycle
 
     private static final Logger log = LoggerFactory.getLogger(NgrokForwarderLifecycle.class);
 
+    // This library's own version, reported to ngrok as client info so framework-tagged
+    // sessions show up as "ngrok-spring" rather than indistinguishable from a raw
+    // ngrok-java user. Bump alongside the library module's pom.xml version.
+    private static final String VERSION = "0.2.0";
+
     private final NgrokProperties properties;
 
     private Session session;
@@ -43,7 +48,7 @@ public class NgrokForwarderLifecycle
     public void onApplicationEvent(WebServerInitializedEvent event) {
         int port = event.getWebServer().getPort();
         try {
-            session = Session.withAuthtokenFromEnv().connect();
+            session = Session.withAuthtokenFromEnv().addClientInfo("ngrok-spring", VERSION).connect();
 
             var builder = session.httpEndpoint();
             if (properties.getDomain() != null) {

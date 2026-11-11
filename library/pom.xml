@@ -13,7 +13,7 @@
 
     <groupId>com.ngrok</groupId>
     <artifactId>ngrok-spring</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <packaging>jar</packaging>
     <name>ngrok-spring</name>
     <description>Attach a public ngrok URL to a Spring Boot app's own startup and shutdown.</description>

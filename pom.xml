@@ -6,7 +6,7 @@
 
     <groupId>com.ngrok</groupId>
     <artifactId>ngrok-spring-parent</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <packaging>pom</packaging>
     <name>ngrok-spring-parent</name>
     <description>Aggregator for the ngrok-spring library and its examples. Not published.</description>
