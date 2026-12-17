@@ -12,7 +12,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * trafficPolicy for all of that instead.
  *
  * <p>Unlike those three siblings, there is no {@code pooling} or {@code binding}
- * field: checked ngrok-java 1.1.1's actual published sources exhaustively and
+ * field: checked ngrok-java 1.2.1's actual published sources exhaustively and
  * neither exists in the SDK. ngrok-java's own example comments a
  * {@code .poolingEnabled(true)} call that isn't a real method on the current
  * release — stale documentation, not a real option.
