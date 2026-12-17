@@ -75,12 +75,15 @@ Releases go to Maven Central under the `com.ngrok` groupId. To cut one:
 1. Bump `<version>` in `library/pom.xml`, `examples/basic/pom.xml` (both its own version and
    its `ngrok-spring` dependency), `pom.xml`, and the README snippet above.
 2. Merge to `main`, then run the **Publish** workflow from the Actions tab (`workflow_dispatch`).
-   It runs the tests, deploys the `library` module via the `central-distro` Maven profile, and
+   It runs the tests, uploads the `library` module via the `central-distro` Maven profile, and
    tags `vX.Y.Z`.
+3. In the [Central Portal](https://central.sonatype.com/publishing/deployments), check the
+   validated deployment and press **Publish**.
 
-The workflow needs these repository secrets: `OSSRH_USERNAME` and `OSSRH_TOKEN` (a Central
-Portal user token for the `com.ngrok` namespace), `OSSRH_GPG_PRIVATE_KEY` and
-`OSSRH_GPG_PASSPHRASE` (the signing key, whose public half must be on a public keyserver).
+The publish job runs in the `maven-central` environment, which holds these secrets:
+`CENTRAL_TOKEN_USERNAME` and `CENTRAL_TOKEN_PASSWORD` (a Central Portal user token for the
+`com.ngrok` namespace), `CENTRAL_GPG_PRIVATE_KEY` and `CENTRAL_GPG_PASSPHRASE` (the signing
+key, whose public half must be on a public keyserver).
 Plain `mvn verify` / `mvn install` builds never need any of them; signing and upload only
 happen with `-Pcentral-distro`.
 

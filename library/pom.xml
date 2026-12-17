@@ -56,7 +56,7 @@
 
     <properties>
         <java.version>17</java.version>
-        <ngrok.version>1.1.1</ngrok.version>
+        <ngrok.version>1.2.1</ngrok.version>
 
         <!-- publishing plugins (only active in the central-distro profile) -->
         <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
@@ -116,12 +116,11 @@
 
     <profiles>
         <!--
-          Maven Central publishing. Mirrors ngrok/ngrok-java's `central-distro` profile and
-          `ossrh` server id so the same Sonatype + GPG credentials can be reused, but targets
-          the Central Publisher Portal: Sonatype shut OSSRH (s01.oss.sonatype.org) down on
-          2025-06-30, so the nexus-staging-maven-plugin setup ngrok-java still carries no
-          longer works. Activate with `mvn -Pcentral-distro deploy`; local builds without the
-          profile need neither GPG nor Sonatype credentials.
+          Maven Central publishing through the Central Publisher Portal. Mirrors
+          ngrok/ngrok-java's `central-distro` profile and `central` server id. The upload
+          stops at validation, and a person publishes it in the Portal. Activate with
+          `mvn -Pcentral-distro deploy`; local builds without the profile need neither GPG
+          nor Sonatype credentials.
         -->
         <profile>
             <id>central-distro</id>
@@ -167,8 +166,8 @@
                             </execution>
                         </executions>
                         <configuration>
-                            <!-- Non-interactive signing in CI; the passphrase comes from the
-                                 `gpg.passphrase` server entry that actions/setup-java writes. -->
+                            <!-- Non-interactive signing in CI. The passphrase comes from
+                                 MAVEN_GPG_PASSPHRASE, which needs maven-gpg-plugin 3.2.0 or later. -->
                             <gpgArguments>
                                 <arg>--pinentry-mode</arg>
                                 <arg>loopback</arg>
@@ -181,9 +180,9 @@
                         <version>${central-publishing-maven-plugin.version}</version>
                         <extensions>true</extensions>
                         <configuration>
-                            <publishingServerId>ossrh</publishingServerId>
-                            <autoPublish>true</autoPublish>
-                            <waitUntil>published</waitUntil>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>false</autoPublish>
+                            <waitUntil>validated</waitUntil>
                         </configuration>
                     </plugin>
                 </plugins>
